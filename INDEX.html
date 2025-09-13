@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Campus Assistant</title>
+  <link href="style.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🎓</div>
+        <div>
+          <div class="title">Smart Campus Assistant</div>
+          <div class="subtitle">Ask about schedules, dining, library & admin</div>
+        </div>
+      </div>
+      <div class="status-area">
+        <div id="status-dot" class="status-dot offline"></div>
+        <div id="status-text" class="status-text">Checking...</div>
+        <button id="retry-btn" class="btn-icon" title="Retry">⟳</button>
+      </div>
+    </header>
+
+    <main class="chat-area">
+      <div id="chat-box" class="chat-box"></div>
+
+      <div id="quick-actions" class="quick-actions">
+        <button class="quick-btn" data-q="What dining options are available today?">Dining</button>
+        <button class="quick-btn" data-q="What are the library hours today?">Library</button>
+        <button class="quick-btn" data-q="When is CS101 scheduled?">Schedules</button>
+        <button class="quick-btn" data-q="How do I apply for a transcript?">Admin</button>
+      </div>
+
+      <div id="typing" class="typing hidden">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="typing-text">Assistant is typing…</span>
+      </div>
+
+      <form id="input-form" class="input-bar" onsubmit="return false;">
+        <input id="user-input" autocomplete="off" placeholder="Type a question or choose a quick action..." />
+        <button id="send-btn" class="send-btn" title="Send">➤</button>
+      </form>
+
+      <div class="footer">
+        <label><input id="mock-toggle" type="checkbox" /> Mock mode (no backend)</label>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
